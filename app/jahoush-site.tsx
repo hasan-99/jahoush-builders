@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import type { CSSProperties } from "react";
 import Image from "next/image";
+import VaporizeTextCycle, { Tag } from "@/components/ui/vapour-text-effect";
 
 type Locale = "en" | "el";
 
@@ -146,7 +147,7 @@ export default function JahoushSite() {
   const activeProject = currentProjects[activeIndex];
 
   return (
-    <main className="site-shell">
+    <main className={`site-shell locale-${locale}`}>
       <header className="site-nav" aria-label="Primary navigation">
         <a className="brand" href="#top" aria-label="Jahoush Builders home">
           <Image src="/source-assets/jb-power-logo.png" alt="" width={158} height={100} priority />
@@ -169,9 +170,14 @@ export default function JahoushSite() {
       </header>
 
       <section id="top" className="hero-section">
-        <video className="hero-video" autoPlay muted loop playsInline poster="/source-assets/hero-project.jpeg">
-          <source src="/source-assets/jb-video.mp4" type="video/mp4" />
-        </video>
+        <Image
+          className="hero-backdrop"
+          src="/source-assets/eleftheria-night-panorama.jpeg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+        />
         <div className="hero-scrim" />
         <Image className="hero-logo-mark" src="/source-assets/jb-power-logo.png" alt="" width={805} height={509} priority />
         <div className="blueprint-field" aria-hidden="true">
@@ -183,10 +189,27 @@ export default function JahoushSite() {
         <div className="site-monogram" aria-hidden="true">JB</div>
         <div className="hero-content reveal">
           <p className="eyebrow">{t(copy.hero.eyebrow, locale)}</p>
-          <h1 className="hero-title" aria-label="Jahoush Builders">
-            <span aria-hidden="true">Jahoush</span>
-            <span aria-hidden="true">Builders</span>
-          </h1>
+          <div className="hero-vapour-title" aria-label={t(copy.hero.title, locale)}>
+            <VaporizeTextCycle
+              texts={locale === "en" ? ["Jahoush", "Builders", "Cyprus"] : ["Jahoush", "Builders", "Κύπρος"]}
+              font={{
+                fontFamily: "Georgia, 'Times New Roman', serif",
+                fontSize: "154px",
+                fontWeight: 500,
+              }}
+              color="rgb(248, 244, 231)"
+              spread={5.5}
+              density={6}
+              animation={{
+                vaporizeDuration: 2.8,
+                fadeInDuration: 0.85,
+                waitDuration: 1.85,
+              }}
+              direction="left-to-right"
+              alignment="left"
+              tag={Tag.H1}
+            />
+          </div>
           <p className="hero-lead">{t(copy.hero.lead, locale)}</p>
           <div className="hero-actions">
             <a className="button primary" href="#projects">
@@ -343,14 +366,27 @@ export default function JahoushSite() {
       </section>
 
       <section className="media-feature section">
-        <Image src="/source-assets/asteroid-awards.jpg" alt="The Asteroid project awards visual" width={1600} height={1000} loading="eager" />
+        <div className="media-reel reveal">
+          <video className="archive-video" autoPlay muted loop playsInline controls poster="/source-assets/asteroid-awards.jpg">
+            <source src="/source-assets/jb-video.mp4" type="video/mp4" />
+          </video>
+          <Image
+            className="media-still"
+            src="/source-assets/asteroid-awards.jpg"
+            alt="The Asteroid project awards visual"
+            width={900}
+            height={620}
+            loading="eager"
+          />
+          <span>{locale === "en" ? "Motion archive / project film" : "Αρχείο κίνησης / βίντεο έργου"}</span>
+        </div>
         <div className="media-copy reveal">
           <p className="eyebrow">{locale === "en" ? "Media archive" : "Αρχείο πολυμέσων"}</p>
-          <h2>{locale === "en" ? "Real imagery carries the redesign." : "Η πραγματική εικόνα οδηγεί τον ανασχεδιασμό."}</h2>
+          <h2>{locale === "en" ? "Project motion carries the redesign." : "Η κίνηση των έργων οδηγεί τον ανασχεδιασμό."}</h2>
           <p>
             {locale === "en"
-              ? "The local build uses a curated public asset set from the extraction instead of stock photography. Milestone 1 will continue deduplicating the full 2319-image archive."
-              : "Η τοπική έκδοση χρησιμοποιεί επιλεγμένο υλικό από την εξαγωγή αντί για stock φωτογραφίες. Το Milestone 1 θα συνεχίσει την αποδιπλοποίηση του πλήρους αρχείου 2319 εικόνων."}
+              ? "The local build uses a curated public asset set from the extraction instead of stock photography, with the video archive placed as a cinematic proof point after the project index."
+              : "Η τοπική έκδοση χρησιμοποιεί επιλεγμένο υλικό από την εξαγωγή αντί για stock φωτογραφίες, με το βίντεο αρχείο ως κινηματογραφική απόδειξη μετά το portfolio έργων."}
           </p>
         </div>
       </section>

@@ -54,3 +54,14 @@ Screenshot evidence:
 - Added service capability board with animated score bars.
 - Added stronger contact composition with orbital line detail.
 - Reverified after the pass with lint, typecheck, production build, audit, and browser screenshots.
+
+## Vapour Animation + Media Placement Pass
+- Added shadcn-style shared UI component path at `components/ui`.
+- Integrated `components/ui/vapour-text-effect.tsx` into the homepage hero as the primary animated brand title.
+- Replaced the hero video with the provided Eleftheria night panorama as a moving animated background.
+- Relocated `jb-video.mp4` into a dedicated media archive reel after the project index.
+- Added responsive canvas fitting so the vapour text does not clip on 375, 768, 1440, or 1920 widths.
+- Increased the first vapour hold so the brand reads before dissolving.
+- Fixed Greek heading wrapping and clipped decorative overflow from marquee, hero, and orbital layers.
+- Final QA passed at 375, 768, 1440, and 1920 widths: zero console errors, zero failed requests, zero broken images, zero horizontal overflow, zero small touch targets, vapour canvas painting, moving hero background active, video present, Greek toggle pass.
+- Final screenshot evidence: `.qa-screenshots/final-mobile-375.png`, `.qa-screenshots/final-tablet-768.png`, `.qa-screenshots/final-desktop-1440.png`, `.qa-screenshots/final-wide-1920.png`, plus focused hero captures.

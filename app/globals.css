@@ -14,6 +14,7 @@ body {
   color: var(--ink);
   margin: 0;
   font-family: "General Sans", "Segoe UI", sans-serif;
+  overflow-x: clip;
   text-rendering: geometricPrecision;
 }
 
@@ -22,6 +23,7 @@ body {
 }
 
 html {
+  overflow-x: clip;
   scroll-behavior: smooth;
 }
 
@@ -42,6 +44,7 @@ button {
 
 .site-shell {
   min-height: 100dvh;
+  overflow-x: clip;
   background:
     linear-gradient(90deg, color-mix(in oklch, var(--color-line) 64%, transparent) 1px, transparent 1px) 0 0 / 88px 88px,
     linear-gradient(0deg, color-mix(in oklch, var(--color-line) 38%, transparent) 1px, transparent 1px) 0 0 / 88px 88px,
@@ -133,7 +136,7 @@ button {
   border: 0;
   color: var(--color-muted);
   cursor: pointer;
-  min-height: 36px;
+  min-height: 44px;
   min-width: 44px;
   transition: background var(--duration-fast) var(--ease-out-quart), color var(--duration-fast) var(--ease-out-quart);
 }
@@ -152,7 +155,7 @@ button {
   position: relative;
 }
 
-.hero-video,
+.hero-backdrop,
 .hero-scrim {
   height: 100%;
   inset: 0;
@@ -161,10 +164,21 @@ button {
   width: 100%;
 }
 
+.hero-backdrop {
+  animation: hero-city-drift 18s var(--ease-out-quart) infinite alternate;
+  filter: saturate(1.08) contrast(1.08);
+  object-position: 54% 50%;
+  transform: scale(1.08) translate3d(-1.8%, 0, 0);
+  will-change: transform;
+  z-index: 0;
+}
+
 .hero-scrim {
   background:
-    linear-gradient(90deg, color-mix(in oklch, var(--color-deep) 94%, transparent) 0%, color-mix(in oklch, var(--color-deep) 66%, transparent) 44%, transparent 100%),
-    linear-gradient(0deg, color-mix(in oklch, var(--color-deep) 72%, transparent), transparent 58%);
+    linear-gradient(90deg, color-mix(in oklch, var(--color-deep) 95%, transparent) 0%, color-mix(in oklch, var(--color-deep) 76%, transparent) 45%, color-mix(in oklch, var(--color-deep) 12%, transparent) 100%),
+    linear-gradient(0deg, color-mix(in oklch, var(--color-deep) 78%, transparent), transparent 58%),
+    radial-gradient(circle at 70% 45%, color-mix(in oklch, var(--color-gold) 18%, transparent), transparent 32rem);
+  z-index: 1;
 }
 
 .hero-logo-mark {
@@ -241,6 +255,7 @@ button {
   color: var(--color-paper);
   max-width: 960px;
   position: relative;
+  width: min(960px, 100%);
   z-index: 3;
 }
 
@@ -266,7 +281,7 @@ h2 {
   font-weight: 500;
   letter-spacing: 0;
   line-height: 0.94;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 h1 {
@@ -275,24 +290,50 @@ h1 {
   max-width: 9ch;
 }
 
-.hero-title span {
-  display: block;
-  transform-origin: left bottom;
+.hero-vapour-title {
+  height: clamp(116px, 19vw, 220px);
+  margin: 0 0 clamp(16px, 3vw, 34px);
+  max-width: min(960px, calc(100vw - (var(--space-page) * 2)));
+  opacity: 0;
+  position: relative;
+  width: min(960px, 100%);
+  z-index: 3;
+  animation: vapour-arrive 900ms var(--ease-out-quart) 120ms both;
 }
 
-.hero-title span:first-child {
-  animation: title-slam 920ms var(--ease-out-quart) both;
+.hero-vapour-title::after {
+  background: linear-gradient(90deg, transparent, color-mix(in oklch, var(--color-gold) 58%, transparent), transparent);
+  bottom: 8px;
+  content: "";
+  height: 1px;
+  left: 0;
+  position: absolute;
+  transform-origin: left;
+  width: min(58vw, 620px);
+  animation: line-scan 2.4s var(--ease-out-quart) 460ms both;
 }
 
-.hero-title span:last-child {
-  animation: title-slam 920ms var(--ease-out-quart) 110ms both;
-  color: color-mix(in oklch, var(--color-paper) 92%, var(--color-gold));
-  margin-left: clamp(18px, 6vw, 96px);
+.hero-vapour-title canvas {
+  height: 100% !important;
+  width: 100% !important;
 }
 
 h2 {
   font-size: clamp(2.3rem, 6vw, 5.8rem);
   max-width: 11ch;
+}
+
+.locale-el h2 {
+  hyphens: auto;
+  line-height: 1;
+  max-width: 15ch;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.locale-el .services-section h2,
+.locale-el .contact-card h2 {
+  max-width: 17ch;
 }
 
 h3 {
@@ -748,10 +789,42 @@ h3 {
   grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.72fr);
 }
 
-.media-feature > img {
+.media-reel {
+  display: grid;
+  gap: 14px;
+  position: relative;
+}
+
+.archive-video {
   aspect-ratio: 16 / 10;
+  background: var(--color-deep);
+  border: 1px solid var(--color-line);
   object-fit: cover;
   width: 100%;
+}
+
+.media-still {
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--color-line);
+  justify-self: end;
+  margin-top: -18%;
+  object-fit: cover;
+  position: relative;
+  width: min(42%, 360px);
+  z-index: 2;
+}
+
+.media-reel span {
+  background: var(--color-gold);
+  bottom: 18px;
+  color: var(--color-deep);
+  font-size: 0.78rem;
+  font-weight: 700;
+  left: 18px;
+  padding: 8px 10px;
+  position: absolute;
+  text-transform: uppercase;
+  z-index: 3;
 }
 
 .contact-section {
@@ -840,6 +913,37 @@ h3 {
   to {
     opacity: 1;
     transform: translateY(0) scaleY(1);
+  }
+}
+
+@keyframes vapour-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(34px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-city-drift {
+  from {
+    transform: scale(1.08) translate3d(-1.8%, 0, 0);
+  }
+  to {
+    transform: scale(1.14) translate3d(2.2%, -1.4%, 0);
+  }
+}
+
+@keyframes line-scan {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
   }
 }
 
