@@ -1,0 +1,29 @@
+{
+  "colors": {
+    "paper": "oklch(0.985 0.006 92)",
+    "ink": "oklch(0.205 0.018 85)",
+    "muted": "oklch(0.53 0.025 82)",
+    "line": "oklch(0.84 0.018 88)",
+    "gold": "oklch(0.69 0.13 82)",
+    "copper": "oklch(0.58 0.14 48)",
+    "stone": "oklch(0.73 0.025 105)",
+    "steel": "oklch(0.45 0.035 235)",
+    "deep": "oklch(0.18 0.025 88)"
+  },
+  "type": {
+    "display": "Cormorant Garamond",
+    "body": "General Sans"
+  },
+  "motion": {
+    "easeOutQuart": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "durationFast": "160ms",
+    "durationBase": "360ms",
+    "durationSlow": "720ms"
+  },
+  "space": {
+    "page": "clamp(20px, 4vw, 72px)",
+    "sectionDesktop": "96px",
+    "sectionTablet": "64px",
+    "sectionMobile": "48px"
+  }
+}

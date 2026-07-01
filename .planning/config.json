@@ -1,0 +1,16 @@
+{
+  "mode": "interactive",
+  "depth": "standard",
+  "template_type": "website",
+  "stack_id": "landing-page",
+  "workflow": {
+    "research": true,
+    "plan_check": true,
+    "verifier": true
+  },
+  "deployment": {
+    "mode": "local-only",
+    "vercel": false,
+    "supabase": false
+  }
+}
