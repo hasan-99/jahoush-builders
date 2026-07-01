@@ -46,3 +46,11 @@ Screenshot evidence:
 - Replaced raw `img` elements with `next/image`.
 - Adjusted image loading strategy so full-page screenshots and below-fold sections render real media.
 
+## Bolder Design Pass
+- Added the provided `JB` power logo as a primary brand asset.
+- Added cinematic hero brand mark, animated blueprint geometry, and kinetic construction/development strips.
+- Added extracted archive counter to make the data-backed redesign visible.
+- Added interactive project dossier with project selector.
+- Added service capability board with animated score bars.
+- Added stronger contact composition with orbital line detail.
+- Reverified after the pass with lint, typecheck, production build, audit, and browser screenshots.

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import type { CSSProperties } from "react";
 import Image from "next/image";
 
 type Locale = "en" | "el";
@@ -140,13 +141,15 @@ function t(value: Localized, locale: Locale) {
 
 export default function JahoushSite() {
   const [locale, setLocale] = useState<Locale>("en");
+  const [activeIndex, setActiveIndex] = useState(0);
   const currentProjects = useMemo(() => projects, []);
+  const activeProject = currentProjects[activeIndex];
 
   return (
     <main className="site-shell">
       <header className="site-nav" aria-label="Primary navigation">
         <a className="brand" href="#top" aria-label="Jahoush Builders home">
-          <Image src="/source-assets/logo.svg" alt="" width={126} height={48} priority />
+          <Image src="/source-assets/jb-power-logo.png" alt="" width={158} height={100} priority />
           <span>Jahoush Builders</span>
         </a>
         <nav>
@@ -170,9 +173,20 @@ export default function JahoushSite() {
           <source src="/source-assets/jb-video.mp4" type="video/mp4" />
         </video>
         <div className="hero-scrim" />
+        <Image className="hero-logo-mark" src="/source-assets/jb-power-logo.png" alt="" width={805} height={509} priority />
+        <div className="blueprint-field" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+          <span />
+        </div>
+        <div className="site-monogram" aria-hidden="true">JB</div>
         <div className="hero-content reveal">
           <p className="eyebrow">{t(copy.hero.eyebrow, locale)}</p>
-          <h1>{t(copy.hero.title, locale)}</h1>
+          <h1 className="hero-title" aria-label="Jahoush Builders">
+            <span aria-hidden="true">Jahoush</span>
+            <span aria-hidden="true">Builders</span>
+          </h1>
           <p className="hero-lead">{t(copy.hero.lead, locale)}</p>
           <div className="hero-actions">
             <a className="button primary" href="#projects">
@@ -188,6 +202,28 @@ export default function JahoushSite() {
           <strong>2011</strong>
           <span>Cyprus projects</span>
           <strong>120+</strong>
+        </div>
+        <aside className="source-vault reveal delay-3" aria-label="Extracted source inventory">
+          <span>{locale === "en" ? "Extracted archive" : "Εξαγμένο αρχείο"}</span>
+          <b>2319</b>
+          <em>{locale === "en" ? "images curated into a cinematic redesign" : "εικόνες για κινηματογραφικό ανασχεδιασμό"}</em>
+        </aside>
+      </section>
+
+      <section className="power-strip" aria-label="Design statement">
+        <div className="marquee-row">
+          <span>CONSTRUCTION</span>
+          <span>DEVELOPMENT</span>
+          <span>NICOSIA</span>
+          <span>A-CLASS READY</span>
+          <span>REAL PROJECTS</span>
+        </div>
+        <div className="marquee-row reverse">
+          <span>ΚΑΤΑΣΚΕΥΕΣ</span>
+          <span>ΑΝΑΠΤΥΞΕΙΣ</span>
+          <span>ΛΕΥΚΩΣΙΑ</span>
+          <span>ΠΡΑΓΜΑΤΙΚΑ ΕΡΓΑ</span>
+          <span>JAHOUSH BUILDERS</span>
         </div>
       </section>
 
@@ -222,6 +258,33 @@ export default function JahoushSite() {
           <p className="eyebrow">{t(copy.projects.label, locale)}</p>
           <h2>{t(copy.projects.title, locale)}</h2>
         </div>
+        <div className="project-stage reveal">
+          <div className="project-stage-media">
+            <Image src={activeProject.image} alt={`${activeProject.name} featured media`} width={1400} height={1000} loading="eager" />
+            <span className="stage-index">{String(activeIndex + 1).padStart(2, "0")}</span>
+          </div>
+          <div className="project-stage-panel">
+            <p className="eyebrow">{locale === "en" ? "Live project dossier" : "Φάκελος έργου"}</p>
+            <h3>{activeProject.name}</h3>
+            <p>{t(activeProject.detail, locale)}</p>
+            <div className="stage-specs">
+              <span>{t(activeProject.area, locale)}</span>
+              <span>{t(activeProject.status, locale)}</span>
+              <span>{activeProject.price}</span>
+            </div>
+            <div className="stage-selector" aria-label="Featured project selector">
+              {currentProjects.map((project, index) => (
+                <button
+                  className={index === activeIndex ? "active" : ""}
+                  key={project.name}
+                  onClick={() => setActiveIndex(index)}
+                >
+                  {project.name}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
         <div className="project-grid">
           {currentProjects.map((project, index) => (
             <article className="project-card reveal" style={{ animationDelay: `${index * 80}ms` }} key={project.name}>
@@ -254,6 +317,20 @@ export default function JahoushSite() {
           <p className="eyebrow">{t(copy.services.label, locale)}</p>
           <h2>{t(copy.services.title, locale)}</h2>
         </div>
+        <div className="capability-board reveal">
+          {[
+            ["Site control", "92%"],
+            ["Engineering coordination", "88%"],
+            ["Finish quality", "94%"],
+            ["Delivery discipline", "90%"],
+          ].map(([label, value]) => (
+            <div className="capability" key={label}>
+              <span>{label}</span>
+              <b>{value}</b>
+              <i style={{ "--fill": value } as CSSProperties} />
+            </div>
+          ))}
+        </div>
         <div className="services-list">
           {services.map((service, index) => (
             <article className="service-row reveal" key={service.title.en}>
@@ -280,6 +357,7 @@ export default function JahoushSite() {
 
       <section id="contact" className="section contact-section">
         <div className="contact-card reveal">
+          <div className="contact-orbit" aria-hidden="true" />
           <p className="eyebrow">{t(copy.contact.label, locale)}</p>
           <h2>{t(copy.contact.title, locale)}</h2>
           <div className="contact-grid">
