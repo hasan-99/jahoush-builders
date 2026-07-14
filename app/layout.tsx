@@ -4,7 +4,7 @@ import SiteFooter from "@/components/site-footer";
 import "./globals.css";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-const siteUrl = process.env.GITHUB_ACTIONS === "true" ? "https://hasanqualia.github.io/jahoush-builders" : "https://jahoushbuilders.com";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jahoushbuilders.com";
 const socialImage = `${siteUrl}/source-assets/eleftheria-night-panorama.jpeg`;
 
 export const metadata: Metadata = {
