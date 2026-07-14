@@ -1,7 +1,21 @@
 /** @type {import('next').NextConfig} */
+const isGitHubPages = process.env.GITHUB_ACTIONS === "true";
+
 const nextConfig = {
-  // Marketing site: keep it static where possible. Add `output: "export"`
-  // if the host is purely static (no Vercel server runtime needed).
+  output: "export",
+  trailingSlash: true,
+  env: {
+    NEXT_PUBLIC_BASE_PATH: isGitHubPages ? "/jahoush-builders" : "",
+  },
+  images: {
+    unoptimized: true,
+  },
+  ...(isGitHubPages
+    ? {
+        assetPrefix: "/jahoush-builders",
+        basePath: "/jahoush-builders",
+      }
+    : {}),
 };
 
 export default nextConfig;

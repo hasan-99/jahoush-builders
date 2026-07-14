@@ -61,6 +61,7 @@ type VaporizeTextCycleProps = {
   direction?: "left-to-right" | "right-to-left";
   alignment?: "left" | "center" | "right";
   tag?: Tag;
+  loop?: boolean;
 };
 
 type Particle = {
@@ -113,6 +114,7 @@ export default function VaporizeTextCycle({
   direction = "left-to-right",
   alignment = "center",
   tag = Tag.P,
+  loop = true,
 }: VaporizeTextCycleProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const wrapperRef = useRef<HTMLDivElement | null>(null);
@@ -129,7 +131,7 @@ export default function VaporizeTextCycle({
 
   const globalDpr = useMemo(() => {
     if (typeof window !== "undefined") {
-      return window.devicePixelRatio * 1.5 || 1;
+      return Math.min(window.devicePixelRatio || 1, 1.5);
     }
     return 1;
   }, []);
@@ -283,11 +285,13 @@ export default function VaporizeTextCycle({
 
           if (fadeOpacityRef.current >= 1) {
             setAnimationState("waiting");
-            setTimeout(() => {
-              setAnimationState("vaporizing");
-              vaporizeProgressRef.current = 0;
-              resetParticles(particlesRef.current);
-            }, animationDurations.WAIT_DURATION);
+            if (loop || texts.length > 1) {
+              setTimeout(() => {
+                setAnimationState("vaporizing");
+                vaporizeProgressRef.current = 0;
+                resetParticles(particlesRef.current);
+              }, animationDurations.WAIT_DURATION);
+            }
           }
           break;
         }
@@ -318,6 +322,7 @@ export default function VaporizeTextCycle({
     animationDurations.FADE_IN_DURATION,
     animationDurations.WAIT_DURATION,
     animationDurations.VAPORIZE_DURATION,
+    loop,
   ]);
 
   useEffect(() => {

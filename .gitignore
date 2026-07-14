@@ -8,3 +8,7 @@ dist/
 .qa-screenshots/
 .qa-history.json
 .next-dev-*.log
+.next-dev.log
+.next-dev.err.log
+.tmp-*
+.playwright-mcp/
