@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://hasan-99.github.io/jahoush-builders/sitemap.xml

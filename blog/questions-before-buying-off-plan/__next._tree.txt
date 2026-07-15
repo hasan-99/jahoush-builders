@@ -1,0 +1,3 @@
+:HL["/jahoush-builders/_next/static/chunks/0-ghdpsn0wd7n.css","style"]
+:HL["/jahoush-builders/_next/static/chunks/3j4oc-7smsck0.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"blog","param":null,"prefetchHints":0,"slots":{"children":{"name":"slug","param":{"type":"d","key":"questions-before-buying-off-plan","siblings":null},"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"6AH2m9e-ZJXhvWiGbyjFw"}
