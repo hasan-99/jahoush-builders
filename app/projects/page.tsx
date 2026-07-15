@@ -19,12 +19,12 @@ export default function ProjectsPage() {
       <section className="projects-index-hero">
         <div className="projects-hero-media">
           <Image
-            src={assetPath("/source-assets/projects/eleftheria-square-led.jpg")}
+            src={assetPath("/source-assets/optimized/eleftheria-square-led-1400.webp")}
             alt="Jahoush Builders city-scale construction project"
             width={1800}
             height={1408}
-            loading="eager"
-            fetchPriority="high"
+            priority
+            sizes="100vw"
           />
           <div className="projects-hero-copy">
             <p className="eyebrow">Construction portfolio</p>
@@ -44,8 +44,8 @@ export default function ProjectsPage() {
           </div>
           <div className="projects-hero-thumbs" aria-label="Featured project previews">
             {projects.slice(1, 4).map((project) => (
-              <Link href={`/projects/${project.slug}`} key={project.slug}>
-                <Image src={assetPath(project.image)} alt="" width={220} height={160} />
+              <Link href={`/projects/${project.slug}`} prefetch={false} key={project.slug}>
+                <Image src={assetPath(project.image)} alt="" width={220} height={160} sizes="220px" />
                 <span>{project.name}</span>
               </Link>
             ))}
@@ -55,9 +55,16 @@ export default function ProjectsPage() {
 
       <section className="projects-index-grid" aria-label="Jahoush Builders projects">
         {projects.map((project, index) => (
-          <Link className="project-index-card" href={`/projects/${project.slug}`} key={project.slug}>
+          <Link className="project-index-card" href={`/projects/${project.slug}`} prefetch={false} key={project.slug}>
             <div className="project-index-media">
-              <Image src={assetPath(project.image)} alt={`${project.name} project image`} width={1200} height={900} priority={index === 0} />
+              <Image
+                src={assetPath(project.image)}
+                alt={`${project.name} project image`}
+                width={1200}
+                height={900}
+                loading={index === 0 ? "eager" : "lazy"}
+                sizes="(max-width: 900px) 100vw, 50vw"
+              />
               <span className={`project-status-badge ${project.status.en === "Available" ? "is-available" : "is-progress"}`}>
                 {project.status.en}
               </span>

@@ -25,7 +25,7 @@ class AnimationController {
   private readonly cameraTravelDistance = 3400;
   private readonly startDotYOffset = 28;
   private readonly viewZoom = 100;
-  private readonly numberOfStars = 5000;
+  private readonly numberOfStars: number;
   private readonly trailLength = 80;
 
   constructor(
@@ -33,7 +33,9 @@ class AnimationController {
     private ctx: CanvasRenderingContext2D,
     private dpr: number,
     private size: number,
+    viewportWidth: number,
   ) {
+    this.numberOfStars = viewportWidth < 760 ? 1200 : 2600;
     this.timeline = gsap.timeline({ repeat: -1 });
     this.createSeededStars();
     this.setupTimeline();
@@ -295,7 +297,7 @@ export function SpiralAnimation() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const dpr = window.devicePixelRatio || 1;
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     const size = Math.max(dimensions.width, dimensions.height);
 
     canvas.width = size * dpr;
@@ -304,7 +306,7 @@ export function SpiralAnimation() {
     canvas.style.height = `${dimensions.height}px`;
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    animationRef.current = new AnimationController(canvas, ctx, dpr, size);
+    animationRef.current = new AnimationController(canvas, ctx, dpr, size, dimensions.width);
 
     return () => {
       animationRef.current?.destroy();

@@ -33,8 +33,12 @@ export const projects: ProjectProfile[] = [
     price: "€410,000 + VAT",
     area: "164 m²",
     segment: "Premium",
-    image: "/source-assets/projects/kalamon-eleon.png",
-    gallery: ["/source-assets/projects/kalamon-eleon.png", "/source-assets/construction-site.jpeg", "/source-assets/team-project.jpeg"],
+    image: "/source-assets/optimized/kalamon-eleon-1000.webp",
+    gallery: [
+      "/source-assets/optimized/kalamon-eleon-1000.webp",
+      "/source-assets/optimized/construction-site-1000.webp",
+      "/source-assets/optimized/team-project-1200.webp",
+    ],
     excerpt: {
       en: "A premium residential construction project in Lakatamia with clear pricing, generous area, and active site delivery.",
       el: "Premium οικιστικό έργο με καθαρή αρχιτεκτονική, ελεγχόμενη κατασκευή και ήσυχο αστικό περιβάλλον.",
@@ -60,8 +64,12 @@ export const projects: ProjectProfile[] = [
     price: "€180,000 + VAT",
     area: "65 m²",
     segment: "Premium",
-    image: "/source-assets/projects/infinity-mansions.png",
-    gallery: ["/source-assets/projects/infinity-mansions.png", "/source-assets/karimco-brochure.jpg", "/source-assets/hero-project.jpeg"],
+    image: "/source-assets/optimized/infinity-mansions-1000.webp",
+    gallery: [
+      "/source-assets/optimized/infinity-mansions-1000.webp",
+      "/source-assets/optimized/karimco-brochure-1000.webp",
+      "/source-assets/optimized/hero-project-1000.webp",
+    ],
     excerpt: {
       en: "An available premium apartment project in Kaimakli Nicosia with compact area, clear pricing, and direct enquiry route.",
       el: "Πωλημένο premium έργο κατοικιών με προσεγμένη οικιστική ταυτότητα και καθαρή προβολή portfolio.",
@@ -87,8 +95,12 @@ export const projects: ProjectProfile[] = [
     price: "+ VAT",
     area: "City-scale",
     segment: "Urban",
-    image: "/source-assets/projects/eleftheria-square-led.jpg",
-    gallery: ["/source-assets/projects/eleftheria-square-led.jpg", "/source-assets/eleftheria-square.jpg", "/source-assets/eleftheria-night-panorama.jpeg"],
+    image: "/source-assets/optimized/eleftheria-square-led-1400.webp",
+    gallery: [
+      "/source-assets/optimized/eleftheria-square-led-1400.webp",
+      "/source-assets/optimized/eleftheria-square-1200.webp",
+      "/source-assets/optimized/eleftheria-night-panorama-1600.webp",
+    ],
     excerpt: {
       en: "A city-scale Nicosia project archive with landmark presence, night lighting, and high public visibility.",
       el: "Αρχείο έργου σε κλίμακα πόλης στη Λευκωσία, με έντονη παρουσία, νυχτερινό φωτισμό και δημόσια προβολή.",
@@ -112,11 +124,11 @@ export const projects: ProjectProfile[] = [
     price: "+ VAT",
     area: "A-Class",
     segment: "Premium",
-    image: "/source-assets/projects/the-asteroid-awards.jpg",
+    image: "/source-assets/optimized/the-asteroid-awards-1000.webp",
     gallery: [
-      "/source-assets/projects/the-asteroid-awards.jpg",
-      "/source-assets/projects/the-asteroid-gallery-04.jpg",
-      "/source-assets/projects/the-asteroid-gallery-05.jpg",
+      "/source-assets/optimized/the-asteroid-awards-1000.webp",
+      "/source-assets/optimized/the-asteroid-gallery-04-1000.webp",
+      "/source-assets/optimized/the-asteroid-gallery-05-1000.webp",
     ],
     excerpt: {
       en: "An award-facing premium project with strong architectural identity and a gallery-led project dossier.",

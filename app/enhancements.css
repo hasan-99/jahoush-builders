@@ -1,0 +1,156 @@
+.trust-proof {
+  background:
+    linear-gradient(180deg, color-mix(in oklch, var(--color-paper) 92%, var(--color-gold)), var(--color-paper)),
+    radial-gradient(circle at 88% 12%, color-mix(in oklch, var(--color-gold) 20%, transparent), transparent 24rem);
+  display: grid;
+  gap: clamp(22px, 3vw, 38px);
+  padding-block: clamp(58px, 8vw, 112px);
+}
+
+.trust-proof-heading {
+  display: grid;
+  gap: 14px;
+  max-width: 860px;
+}
+
+.trust-proof-heading h2 {
+  font-size: clamp(2.4rem, 5.6vw, 6.8rem);
+  line-height: 0.94;
+  margin: 0;
+}
+
+.trust-proof-heading p {
+  color: color-mix(in oklch, var(--color-ink) 66%, transparent);
+  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  line-height: 1.65;
+  margin: 0;
+  max-width: 62ch;
+}
+
+.trust-proof-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.trust-proof-grid article {
+  background: color-mix(in oklch, var(--color-paper) 86%, transparent);
+  border: 1px solid color-mix(in oklch, var(--color-gold) 28%, transparent);
+  display: grid;
+  gap: 12px;
+  min-height: 260px;
+  padding: clamp(20px, 2.5vw, 32px);
+}
+
+.trust-proof-grid strong {
+  color: var(--color-gold);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3rem, 6vw, 6.2rem);
+  font-weight: 500;
+  line-height: 0.82;
+}
+
+.trust-proof-grid h3 {
+  font-size: clamp(1.25rem, 2vw, 2rem);
+  line-height: 1;
+  margin: 0;
+}
+
+.trust-proof-grid p,
+.why-choose-strip span {
+  color: color-mix(in oklch, var(--color-ink) 64%, transparent);
+  line-height: 1.55;
+  margin: 0;
+}
+
+.why-choose-strip {
+  background: linear-gradient(135deg, var(--color-deep), color-mix(in oklch, var(--color-ink) 94%, var(--color-steel)));
+  border: 1px solid color-mix(in oklch, var(--color-gold) 36%, transparent);
+  color: var(--color-paper);
+  display: grid;
+  gap: 1px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  overflow: hidden;
+}
+
+.why-choose-strip div {
+  background: color-mix(in oklch, var(--color-paper) 6%, transparent);
+  display: grid;
+  gap: 10px;
+  min-height: 170px;
+  padding: clamp(18px, 2.4vw, 28px);
+}
+
+.why-choose-strip b {
+  color: var(--color-gold);
+  font-size: clamp(1.05rem, 1.55vw, 1.42rem);
+  line-height: 1;
+}
+
+.why-choose-strip span {
+  color: color-mix(in oklch, var(--color-paper) 74%, transparent);
+}
+
+.floating-whatsapp {
+  align-items: center;
+  background: linear-gradient(135deg, oklch(0.72 0.16 148), oklch(0.62 0.13 158));
+  border: 1px solid color-mix(in oklch, var(--color-paper) 28%, transparent);
+  border-radius: 999px;
+  bottom: 18px;
+  box-shadow: 0 18px 52px color-mix(in oklch, var(--color-deep) 28%, transparent);
+  color: var(--color-paper);
+  display: inline-flex;
+  font-size: 0.78rem;
+  font-weight: 950;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 15px;
+  position: fixed;
+  right: 18px;
+  text-transform: uppercase;
+  z-index: 70;
+}
+
+.floating-whatsapp svg {
+  fill: none;
+  height: 21px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+  width: 21px;
+}
+
+.contact-hero-actions {
+  grid-template-columns: repeat(3, minmax(0, max-content));
+}
+
+.contact-socials a[aria-label="WhatsApp"] {
+  background: linear-gradient(135deg, oklch(0.72 0.16 148), oklch(0.62 0.13 158));
+  color: var(--color-paper);
+}
+
+.contact-socials a[aria-label="WhatsApp"] svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+@media (max-width: 860px) {
+  .trust-proof-grid,
+  .why-choose-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .trust-proof-grid article,
+  .why-choose-strip div {
+    min-height: 0;
+  }
+
+  .floating-whatsapp {
+    bottom: 12px;
+    right: 12px;
+  }
+}
