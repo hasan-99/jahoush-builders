@@ -16,6 +16,11 @@ const socialLinks = [
     href: "https://www.instagram.com/jahoushbuilders/",
     icon: "instagram",
   },
+  {
+    label: "WhatsApp",
+    href: "https://wa.me/35799254691",
+    icon: "whatsapp",
+  },
 ];
 
 const consultationSteps = [
@@ -41,6 +46,15 @@ function SocialIcon({ type }: { type: string }) {
     return (
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
         <path d="M14.2 8.1h2.4V4.4c-.4-.1-1.8-.2-3.4-.2-3.4 0-5.7 2.1-5.7 6v3.4H3.8v4.1h3.7V24h4.5v-6.3h3.6l.7-4.1H12v-3c0-1.2.3-2 2.2-2Z" />
+      </svg>
+    );
+  }
+
+  if (type === "whatsapp") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M5.2 19 6 15.9A7.2 7.2 0 1 1 8.2 18l-3 .9Z" />
+        <path d="M9.4 8.6c.2-.3.4-.3.6-.3h.5c.2 0 .4.1.5.4l.6 1.4c.1.3 0 .5-.1.6l-.4.5c-.1.1-.2.3-.1.5.3.6 1.1 1.7 2.3 2.3.2.1.4 0 .5-.1l.6-.7c.2-.2.4-.2.7-.1l1.4.7c.3.1.4.3.4.5 0 .5-.3 1.4-1 1.7-.8.4-2.5.2-4.2-1.1-1.9-1.4-3.1-3.5-3.3-4.7-.2-.7.1-1.3.5-1.6Z" />
       </svg>
     );
   }
@@ -90,14 +104,15 @@ export default function ContactPageClient() {
             precise the first message is, the faster the office can route it to the right person.
           </p>
           <div className="contact-hero-actions">
-            <a href="#consultation-form">Start consultation</a>
+            <a href="#consultation-form">Request a quote</a>
+            <a href="https://wa.me/35799254691" target="_blank" rel="noreferrer">WhatsApp</a>
             <a href="tel:+35799254691">Call mobile</a>
           </div>
         </div>
 
         <figure className="contact-hero-media">
           <Image
-            src={assetPath("/source-assets/contact-consultation-desk.png")}
+            src={assetPath("/source-assets/optimized/contact-consultation-desk-1200.webp")}
             alt="Architectural consultation desk overlooking a construction project"
             fill
             priority

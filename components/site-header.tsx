@@ -1,12 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import * as ToggleGroup from "@radix-ui/react-toggle-group";
 import { assetPath } from "@/lib/site-paths";
-
-type Locale = "en" | "el";
+import { Locale } from "@/lib/i18n";
+import { useLocale } from "@/components/locale-provider";
 
 type SiteHeaderProps = {
   forceScrolled?: boolean;
@@ -16,29 +15,51 @@ type SiteHeaderProps = {
 };
 
 const navCopy = {
-  about: { en: "About", el: "Σχετικά" },
-  projects: { en: "Projects", el: "Έργα" },
-  services: { en: "Services", el: "Υπηρεσίες" },
-  blog: { en: "Blog", el: "Blog" },
-  contact: { en: "Contact", el: "Επικοινωνία" },
+  about: { en: "About", el: "Σχετικά", ar: "من نحن" },
+  projects: { en: "Projects", el: "Έργα", ar: "المشاريع" },
+  services: { en: "Services", el: "Υπηρεσίες", ar: "الخدمات" },
+  blog: { en: "Blog", el: "Άρθρα", ar: "المدونة" },
+  contact: { en: "Contact", el: "Επικοινωνία", ar: "تواصل" },
 };
 
-function label(value: { en: string; el: string }, locale: Locale) {
+function label(value: Record<Locale, string>, locale: Locale) {
   return value[locale];
 }
 
+const languageNames: Record<Locale, string> = {
+  en: "English",
+  el: "Ελληνικά",
+  ar: "العربية",
+};
+
+const languageCodes: Record<Locale, string> = {
+  en: "EN",
+  el: "EL",
+  ar: "AR",
+};
+
 export default function SiteHeader({ forceScrolled = false, home = false, locale: controlledLocale, onLocaleChange }: SiteHeaderProps) {
+  const localeContext = useLocale();
   const [internalLocale, setInternalLocale] = useState<Locale>("en");
   const [isScrolled, setIsScrolled] = useState(forceScrolled);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const locale = controlledLocale ?? internalLocale;
+  const [openLanguageMenu, setOpenLanguageMenu] = useState<string | null>(null);
+  const locale = controlledLocale ?? localeContext.locale ?? internalLocale;
+  const scrollStateRef = useRef(forceScrolled);
 
   useEffect(() => {
     if (forceScrolled) {
+      scrollStateRef.current = true;
       return;
     }
 
-    const updateScrollState = () => setIsScrolled(window.scrollY > window.innerHeight - 72);
+    const updateScrollState = () => {
+      const nextScrolled = window.scrollY > window.innerHeight - 72;
+      if (scrollStateRef.current === nextScrolled) return;
+
+      scrollStateRef.current = nextScrolled;
+      setIsScrolled(nextScrolled);
+    };
     updateScrollState();
     window.addEventListener("resize", updateScrollState);
     window.addEventListener("scroll", updateScrollState, { passive: true });
@@ -48,45 +69,90 @@ export default function SiteHeader({ forceScrolled = false, home = false, locale
     };
   }, [forceScrolled]);
 
+  useEffect(() => {
+    if (!openLanguageMenu) return;
+
+    const closeLanguageMenu = (event: PointerEvent) => {
+      if (!(event.target instanceof Element) || !event.target.closest(".language-select")) {
+        setOpenLanguageMenu(null);
+      }
+    };
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpenLanguageMenu(null);
+    };
+
+    document.addEventListener("pointerdown", closeLanguageMenu);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeLanguageMenu);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [openLanguageMenu]);
+
   const updateLocale = (value: string) => {
-    if (value !== "en" && value !== "el") return;
+    if (value !== "en" && value !== "el" && value !== "ar") return;
     setInternalLocale(value);
+    localeContext.setLocale(value);
     onLocaleChange?.(value);
+    setOpenLanguageMenu(null);
   };
 
   const homeHref = home ? "#top" : "/#top";
   const aboutHref = home ? "#about" : "/#about";
   const servicesHref = "/services";
+  const languageSelect = (className: string, ariaLabel: string) => {
+    const isOpen = openLanguageMenu === className;
+
+    return (
+      <div className={`language-select ${className} ${isOpen ? "is-open" : ""}`} dir="ltr">
+        <button
+          type="button"
+          className="language-select-trigger"
+          aria-label={ariaLabel}
+          aria-haspopup="listbox"
+          aria-expanded={isOpen}
+          onClick={() => setOpenLanguageMenu((current) => (current === className ? null : className))}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") setOpenLanguageMenu(null);
+          }}
+        >
+          <span>{languageCodes[locale]}</span>
+        </button>
+        <div className="language-select-menu" role="listbox" aria-label={ariaLabel}>
+        {(Object.keys(languageNames) as Locale[]).map((language) => (
+          <button
+            key={language}
+            type="button"
+            role="option"
+            aria-selected={language === locale}
+            data-state={language === locale ? "on" : "off"}
+            onClick={() => updateLocale(language)}
+          >
+            <span>{languageCodes[language]}</span>
+            {languageNames[language]}
+          </button>
+        ))}
+        </div>
+      </div>
+    );
+  };
 
   return (
     <header className={`site-nav ${isScrolled ? "is-scrolled" : ""} ${isMenuOpen ? "menu-open" : ""}`} aria-label="Primary navigation">
-      <Link className="brand" href={homeHref} aria-label="Jahoush Builders home" onClick={() => setIsMenuOpen(false)}>
-        <Image src={assetPath("/source-assets/jb-power-logo.png")} alt="" width={158} height={100} priority />
+      <Link className="brand" href={homeHref} aria-label="Jahoush Builders home" prefetch={false} onClick={() => setIsMenuOpen(false)}>
+        <Image src={assetPath("/source-assets/optimized/jb-power-logo-180.webp")} alt="" width={158} height={100} />
         <span>Jahoush Builders</span>
       </Link>
       <nav>
-        <Link href={aboutHref} onClick={() => setIsMenuOpen(false)}>{label(navCopy.about, locale)}</Link>
-        <Link href="/projects" onClick={() => setIsMenuOpen(false)}>{label(navCopy.projects, locale)}</Link>
-        <Link href={servicesHref} onClick={() => setIsMenuOpen(false)}>{label(navCopy.services, locale)}</Link>
-        <Link href="/blog" onClick={() => setIsMenuOpen(false)}>{label(navCopy.blog, locale)}</Link>
-        <Link href="/contact" onClick={() => setIsMenuOpen(false)}>{label(navCopy.contact, locale)}</Link>
-        <ToggleGroup.Root className="locale-switch mobile-locale-switch" type="single" value={locale} onValueChange={updateLocale} aria-label="Mobile language switcher">
-          <ToggleGroup.Item className="locale-option" value="en" aria-label="Switch to English">
-            EN
-          </ToggleGroup.Item>
-          <ToggleGroup.Item className="locale-option" value="el" aria-label="Switch to Greek">
-            EL
-          </ToggleGroup.Item>
-        </ToggleGroup.Root>
+        <Link href={aboutHref} prefetch={false} onClick={() => setIsMenuOpen(false)}>{label(navCopy.about, locale)}</Link>
+        <Link href="/projects" prefetch={false} onClick={() => setIsMenuOpen(false)}>{label(navCopy.projects, locale)}</Link>
+        <Link href={servicesHref} prefetch={false} onClick={() => setIsMenuOpen(false)}>{label(navCopy.services, locale)}</Link>
+        <Link href="/blog" prefetch={false} onClick={() => setIsMenuOpen(false)}>{label(navCopy.blog, locale)}</Link>
+        <Link href="/contact" prefetch={false} onClick={() => setIsMenuOpen(false)}>{label(navCopy.contact, locale)}</Link>
+        {languageSelect("mobile-language-select", "Mobile language")}
       </nav>
-      <ToggleGroup.Root className="locale-switch header-locale-switch" type="single" value={locale} onValueChange={updateLocale} aria-label="Language switcher">
-        <ToggleGroup.Item className="locale-option" value="en" aria-label="Switch to English">
-          EN
-        </ToggleGroup.Item>
-        <ToggleGroup.Item className="locale-option" value="el" aria-label="Switch to Greek">
-          EL
-        </ToggleGroup.Item>
-      </ToggleGroup.Root>
+      {languageSelect("header-language-select", "Language")}
       <button
         className="menu-toggle"
         type="button"

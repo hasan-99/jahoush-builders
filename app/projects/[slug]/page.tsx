@@ -64,7 +64,14 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
       <article>
         <section className="project-detail-hero">
           <div className="project-detail-media">
-            <Image src={assetPath(project.image)} alt={`${project.name} project hero`} width={1600} height={1200} loading="eager" />
+            <Image
+              src={assetPath(project.image)}
+              alt={`${project.name} project hero`}
+              width={1600}
+              height={1200}
+              priority
+              sizes="(max-width: 900px) 100vw, 50vw"
+            />
           </div>
           <div className="project-detail-copy">
             <div>
@@ -86,7 +93,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             </div>
             <div className="project-detail-actions">
               <a href="mailto:info@jahoushbuilders.com">Request Full Information</a>
-              <Link href="/projects">Back to Projects</Link>
+              <Link href="/projects" prefetch={false}>Back to Projects</Link>
             </div>
           </div>
         </section>
@@ -120,6 +127,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 width={index === 0 ? 1400 : 900}
                 height={index === 0 ? 980 : 1200}
                 loading={index === 0 ? "eager" : "lazy"}
+                sizes={index === 0 ? "100vw" : "(max-width: 900px) 100vw, 50vw"}
               />
               <figcaption>{String(index + 1).padStart(2, "0")}</figcaption>
             </figure>

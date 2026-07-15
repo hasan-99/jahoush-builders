@@ -1,8 +1,10 @@
+ "use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { assetPath } from "@/lib/site-paths";
-
-type Locale = "en" | "el";
+import { Locale } from "@/lib/i18n";
+import { useLocale } from "@/components/locale-provider";
 
 type SiteFooterProps = {
   locale?: Locale;
@@ -48,20 +50,47 @@ const footerCopy = {
     social: "Κοινωνικά",
     officePhone: "Γραφείο",
     mobilePhone: "Κινητό",
-    email: "Email",
+    email: "Ηλεκτρονικό ταχυδρομείο",
     address: "Βάση γραφείου",
-    maps: "Διαδρομή χάρτη",
+    maps: "Άνοιγμα διαδρομής",
     whatsapp: "WhatsApp",
     weekdays: "Δευτέρα - Παρασκευή",
     officeHours: "08:00 - 16:00",
     weekend: "Σαββατοκύριακα και αργίες με ραντεβού",
-    serviceArea: "Εξυπηρέτηση σε όλη την Κύπρο",
+    serviceArea: "Εξυπηρέτηση Κύπρου",
     navItems: ["Αρχική", "Σχετικά", "Υπηρεσίες", "Έργα", "Επικοινωνία", "Προσφορά"],
     serviceItems: ["Οικιστικές κατασκευές", "Εμπορικές κατασκευές", "Ανακαινίσεις", "Εσωτερικές διαμορφώσεις", "Διαχείριση έργου"],
     trustItems: ["14+ χρόνια εμπειρίας", "Έμπειρη ομάδα", "Ποιοτικός έλεγχος", "Δωρεάν συμβουλή"],
-    legalItems: ["Privacy Policy", "Terms & Conditions", "Cookie Policy", "Sitemap"],
+    legalItems: ["Πολιτική απορρήτου", "Όροι χρήσης", "Πολιτική cookies", "Χάρτης ιστότοπου"],
     backTop: "Πάνω",
     copyright: "J.B. Jahoush Builders LTD. Με επιφύλαξη κάθε δικαιώματος.",
+  },
+  ar: {
+    description:
+      "تقدم J.B. Jahoush Builders LTD أعمال البناء السكنية والتجارية والتطويرية في قبرص من خلال تنسيق مضبوط وتنفيذ موثوق وتسليم قائم على الجودة.",
+    contact: "تواصل",
+    hours: "ساعات العمل",
+    nav: "التنقل",
+    services: "الخدمات",
+    trust: "الثقة",
+    legal: "القانوني",
+    social: "التواصل الاجتماعي",
+    officePhone: "المكتب",
+    mobilePhone: "الموبايل",
+    email: "البريد الإلكتروني",
+    address: "موقع المكتب",
+    maps: "فتح المسار على الخريطة",
+    whatsapp: "واتساب",
+    weekdays: "الاثنين - الجمعة",
+    officeHours: "08:00 - 16:00",
+    weekend: "عطلات نهاية الأسبوع والعطل الرسمية بموعد",
+    serviceArea: "نخدم قبرص",
+    navItems: ["الرئيسية", "من نحن", "الخدمات", "المشاريع", "تواصل", "طلب عرض سعر"],
+    serviceItems: ["بناء سكني", "بناء تجاري", "تجديدات", "تشطيب داخلي", "إدارة المشاريع"],
+    trustItems: ["14+ سنة خبرة", "فريق خبير", "جودة مضبوطة", "استشارة مجانية"],
+    legalItems: ["سياسة الخصوصية", "الشروط والأحكام", "سياسة ملفات الارتباط", "خريطة الموقع"],
+    backTop: "إلى الأعلى",
+    copyright: "J.B. Jahoush Builders LTD. جميع الحقوق محفوظة.",
   },
 };
 
@@ -132,7 +161,8 @@ function WhatsAppIcon() {
 }
 
 export default function SiteFooter({ locale = "en" }: SiteFooterProps) {
-  const copy = footerCopy[locale];
+  const localeContext = useLocale();
+  const copy = footerCopy[localeContext.locale ?? locale];
   const navItems = copy.navItems as string[];
   const serviceItems = copy.serviceItems as string[];
   const trustItems = copy.trustItems as string[];
@@ -142,8 +172,8 @@ export default function SiteFooter({ locale = "en" }: SiteFooterProps) {
     <footer id="footer" className="site-footer" aria-label="Jahoush Builders footer">
       <div className="footer-shell">
         <div className="footer-brand-panel">
-          <Link className="footer-logo-lockup" href="/#top" aria-label="Jahoush Builders home">
-            <Image src={assetPath("/source-assets/jb-power-logo.png")} alt="" width={126} height={80} />
+          <Link className="footer-logo-lockup" href="/#top" prefetch={false} aria-label="Jahoush Builders home">
+            <Image src={assetPath("/source-assets/optimized/jb-power-logo-180.webp")} alt="" width={126} height={80} />
             <span>
               <b>Jahoush Builders</b>
               <small>{copy.serviceArea}</small>
@@ -241,6 +271,10 @@ export default function SiteFooter({ locale = "en" }: SiteFooterProps) {
           </a>
         </div>
       </div>
+      <a className="floating-whatsapp" href={contactLinks.whatsapp} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp">
+        <WhatsAppIcon />
+        <span>{copy.whatsapp}</span>
+      </a>
     </footer>
   );
 }

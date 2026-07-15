@@ -97,7 +97,7 @@ const servicesPageStyles = `
 .service-model-viewer:before{background:linear-gradient(90deg,color-mix(in oklch,var(--color-paper) 7%,transparent) 1px,transparent 1px),linear-gradient(0deg,color-mix(in oklch,var(--color-paper) 5%,transparent) 1px,transparent 1px);background-size:72px 72px;content:"";inset:0;opacity:.38;pointer-events:none;position:absolute;z-index:2}
 .service-model-viewer:after{background:linear-gradient(180deg,color-mix(in oklch,var(--color-deep) 34%,transparent),transparent 24%,transparent 72%,color-mix(in oklch,var(--color-deep) 62%,transparent)),linear-gradient(90deg,color-mix(in oklch,var(--color-deep) 62%,transparent),transparent 22%,transparent 78%,color-mix(in oklch,var(--color-deep) 62%,transparent));content:"";inset:0;pointer-events:none;position:absolute;z-index:3}
 .service-model-iframe{border:0;display:block;height:100%;inset:0;min-height:610px;position:absolute;width:100%;z-index:1}
-.service-model-loading{align-items:center;background:radial-gradient(circle at 50% 52%,color-mix(in oklch,var(--color-gold) 22%,transparent),transparent 18rem),var(--color-deep);color:var(--color-paper);display:grid;gap:14px;inset:0;justify-items:center;letter-spacing:.1em;position:absolute;text-transform:uppercase;z-index:5}
+.service-model-loading{align-items:center;background:radial-gradient(circle at 50% 52%,color-mix(in oklch,var(--color-gold) 22%,transparent),transparent 18rem),var(--color-deep);border:0;color:var(--color-paper);cursor:pointer;display:grid;gap:14px;inset:0;justify-items:center;letter-spacing:.1em;position:absolute;text-transform:uppercase;z-index:5}
 .service-model-loading span{animation:modelPulse 1s ease-in-out infinite alternate;border:1px solid color-mix(in oklch,var(--color-gold) 62%,transparent);border-radius:50%;height:74px;width:74px}
 .service-model-loading b{font-size:.74rem}
 .service-model-orbit{animation:modelOrbit 14s linear infinite;border:1px solid color-mix(in oklch,var(--color-gold) 36%,transparent);border-radius:50%;height:min(64vw,520px);position:absolute;width:min(64vw,520px)}
@@ -180,8 +180,8 @@ export default function ServicesPage() {
             clear brief, technical control, site discipline, and direct communication with the team in Nicosia.
           </p>
           <div className="services-hero-actions">
-            <Link href="/contact#consultation-form">Start a project brief</Link>
-            <Link href="/projects">View real projects</Link>
+            <Link href="/contact#consultation-form" prefetch={false}>Start a project brief</Link>
+            <Link href="/projects" prefetch={false}>View real projects</Link>
           </div>
           <div className="services-hero-stats" aria-label="Company proof points">
             <span><b>14+</b><small>Years experience</small></span>
@@ -192,7 +192,7 @@ export default function ServicesPage() {
 
         <div className="services-hero-panel" aria-label="Jahoush Builders project capability">
           <div className="services-panel-image">
-            <Image src={assetPath("/source-assets/team-project.jpeg")} alt="" fill sizes="(max-width: 1100px) 100vw, 48vw" priority />
+            <Image src={assetPath("/source-assets/optimized/team-project-1200.webp")} alt="" fill sizes="(max-width: 1100px) 100vw, 48vw" priority />
           </div>
           <div className="services-panel-overlay" />
           <div className="services-panel-card">
@@ -270,7 +270,7 @@ export default function ServicesPage() {
             when the message includes location, scope, timeline, and the decision you need next.
           </p>
           <div className="services-brief-actions services-hero-actions">
-            <Link href="/contact#consultation-form">Start consultation</Link>
+            <Link href="/contact#consultation-form" prefetch={false}>Start consultation</Link>
             <Link href="mailto:info@jahoushbuilders.com">Email the office</Link>
           </div>
         </div>

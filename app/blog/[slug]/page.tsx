@@ -77,7 +77,7 @@ export default async function BlogArticlePage({ params }: BlogArticleProps) {
           </time>
         </div>
         <div className="article-hero-media">
-          <Image src={assetPath(post.image)} alt="" width={1400} height={900} priority />
+          <Image src={assetPath(post.image)} alt="" width={1400} height={900} priority sizes="(max-width: 900px) 100vw, 52vw" />
         </div>
         <div className="article-body">
           {post.sections.map((section) => (
@@ -86,7 +86,7 @@ export default async function BlogArticlePage({ params }: BlogArticleProps) {
               <p>{section.body}</p>
             </section>
           ))}
-          <Link className="article-back-link" href="/blog">
+          <Link className="article-back-link" href="/blog" prefetch={false}>
             Back to all blogs
           </Link>
         </div>

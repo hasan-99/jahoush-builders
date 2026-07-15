@@ -27,9 +27,16 @@ export default function BlogPage() {
 
       <section className="blog-grid" aria-label="Blog articles">
         {blogPosts.map((post, index) => (
-          <Link className="blog-card" href={`/blog/${post.slug}`} key={post.slug}>
+          <Link className="blog-card" href={`/blog/${post.slug}`} prefetch={false} key={post.slug}>
             <div className="blog-card-media">
-              <Image src={assetPath(post.image)} alt="" width={900} height={650} priority={index === 0} />
+              <Image
+                src={assetPath(post.image)}
+                alt=""
+                width={900}
+                height={650}
+                loading={index === 0 ? "eager" : "lazy"}
+                sizes="(max-width: 900px) 100vw, 33vw"
+              />
             </div>
             <div className="blog-card-body">
               <div className="blog-card-meta">

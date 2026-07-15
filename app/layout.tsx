@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import SiteLoader from "@/components/site-loader";
 import SiteFooter from "@/components/site-footer";
+import { LocaleProvider } from "@/components/locale-provider";
 import "./globals.css";
+import "./enhancements.css";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jahoushbuilders.com";
-const socialImage = `${siteUrl}/source-assets/eleftheria-night-panorama.jpeg`;
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://hasan-99.github.io/jahoush-builders").replace(/\/$/, "");
+const socialImage = `${siteUrl}/source-assets/optimized/eleftheria-night-panorama-1600.webp`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -22,7 +24,11 @@ export const metadata: Metadata = {
     images: [socialImage],
   },
   icons: {
-    icon: `${basePath}/source-assets/jb-power-logo.png`,
+    icon: [
+      { url: `${basePath}/icons/favicon-32.png`, sizes: "32x32", type: "image/png" },
+      { url: `${basePath}/icons/icon-192.png`, sizes: "192x192", type: "image/png" },
+    ],
+    apple: `${basePath}/icons/apple-touch-icon.png`,
   },
 };
 
@@ -34,9 +40,11 @@ export default function RootLayout({
   return (
     <html lang="en" data-scroll-behavior="smooth">
       <body>
-        <SiteLoader />
-        {children}
-        <SiteFooter />
+        <LocaleProvider>
+          <SiteLoader />
+          {children}
+          <SiteFooter />
+        </LocaleProvider>
       </body>
     </html>
   );

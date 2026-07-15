@@ -20,7 +20,7 @@ export const blogPosts: BlogPost[] = [
     category: "Construction",
     date: "2026-06-12",
     readTime: "4 min read",
-    image: "/source-assets/construction-site.jpeg",
+    image: "/source-assets/optimized/construction-site-1000.webp",
     sections: [
       {
         heading: "Start with delivery discipline",
@@ -43,7 +43,7 @@ export const blogPosts: BlogPost[] = [
     category: "Energy",
     date: "2026-06-18",
     readTime: "3 min read",
-    image: "/source-assets/garden-view-brochure.jpg",
+    image: "/source-assets/optimized/garden-view-brochure-1000.webp",
     sections: [
       {
         heading: "Comfort starts with the envelope",
@@ -66,7 +66,7 @@ export const blogPosts: BlogPost[] = [
     category: "Delivery",
     date: "2026-06-24",
     readTime: "5 min read",
-    image: "/source-assets/team-project.jpeg",
+    image: "/source-assets/optimized/team-project-1200.webp",
     sections: [
       {
         heading: "The schedule is a living system",
@@ -89,7 +89,7 @@ export const blogPosts: BlogPost[] = [
     category: "Buyers",
     date: "2026-07-01",
     readTime: "4 min read",
-    image: "/source-assets/karimco-brochure.jpg",
+    image: "/source-assets/optimized/karimco-brochure-1000.webp",
     sections: [
       {
         heading: "Check the practical details",
@@ -112,7 +112,7 @@ export const blogPosts: BlogPost[] = [
     category: "Urban Design",
     date: "2026-07-04",
     readTime: "4 min read",
-    image: "/source-assets/eleftheria-square.jpg",
+    image: "/source-assets/optimized/eleftheria-square-1200.webp",
     sections: [
       {
         heading: "Arrival matters",
@@ -135,7 +135,7 @@ export const blogPosts: BlogPost[] = [
     category: "Materials",
     date: "2026-07-06",
     readTime: "5 min read",
-    image: "/source-assets/hero-project.jpeg",
+    image: "/source-assets/optimized/hero-project-1000.webp",
     sections: [
       {
         heading: "Climate is a design constraint",
@@ -158,7 +158,7 @@ export const blogPosts: BlogPost[] = [
     category: "Process",
     date: "2026-07-05",
     readTime: "5 min read",
-    image: "/source-assets/asteroid-gallery.jpg",
+    image: "/source-assets/optimized/asteroid-gallery-1000.webp",
     sections: [
       {
         heading: "Preparation sets the project tone",
@@ -181,7 +181,7 @@ export const blogPosts: BlogPost[] = [
     category: "Development",
     date: "2026-07-06",
     readTime: "4 min read",
-    image: "/source-assets/eleftheria-night-panorama.jpeg",
+    image: "/source-assets/optimized/eleftheria-night-panorama-1600.webp",
     sections: [
       {
         heading: "Convenience remains powerful",
@@ -204,7 +204,7 @@ export const blogPosts: BlogPost[] = [
     category: "Guides",
     date: "2026-07-07",
     readTime: "4 min read",
-    image: "/source-assets/asteroid-awards.jpg",
+    image: "/source-assets/optimized/asteroid-awards-1000.webp",
     sections: [
       {
         heading: "What exactly is included?",
